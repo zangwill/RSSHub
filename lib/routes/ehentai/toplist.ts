@@ -1,5 +1,7 @@
-import { Route } from '@/types';
+import type { Route } from '@/types';
 import cache from '@/utils/cache';
+import { queryToBoolean } from '@/utils/readable-social';
+
 import EhAPI from './ehapi';
 
 const categoryMap = {
@@ -67,17 +69,23 @@ async function handler(ctx) {
 
     const tl = categoryMap[category] || 15;
     const routeParamsParsed = new URLSearchParams(routeParams);
-    const bittorrent = routeParamsParsed.get('bittorrent') === 'true';
-    const embed_thumb = routeParamsParsed.get('embed_thumb') === 'true';
-    const my_tags = routeParamsParsed.get('my_tags') === 'true';
+    const bittorrent = queryToBoolean(routeParamsParsed.get('bittorrent')) ?? false;
+    const embedThumb = queryToBoolean(routeParamsParsed.get('embed_thumb')) ?? false;
+    const myTags = queryToBoolean(routeParamsParsed.get('my_tags')) ?? false;
 
-    const items = await EhAPI.getToplistItems(cache, tl, page, bittorrent, embed_thumb, my_tags);
+    const items = await EhAPI.getToplistItems(cache, tl, page, bittorrent, embedThumb, myTags);
 
     const title = Object.keys(categoryMap).find((key) => categoryMap[key] === tl) || 'yesterday';
 
-    return {
-        title: `E-Hentai Toplist - ${title}`,
-        link: `https://e-hentai.org/toplist.php?tl=${tl}`,
-        item: items,
-    };
+    return EhAPI.fromEx
+        ? {
+              title: `ExHentai Toplist - ${title}`,
+              link: `https://exhentai.org/toplist.php?tl=${tl}`,
+              item: items,
+          }
+        : {
+              title: `E-Hentai Toplist - ${title}`,
+              link: `https://e-hentai.org/toplist.php?tl=${tl}`,
+              item: items,
+          };
 }

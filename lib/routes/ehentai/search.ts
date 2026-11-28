@@ -1,13 +1,18 @@
 import type { Route } from '@/types';
 import cache from '@/utils/cache';
+import { queryToBoolean } from '@/utils/readable-social';
 
 import EhAPI from './ehapi';
 
 export const route: Route = {
     path: '/search/:params?/:page?/:routeParams?',
     categories: ['picture'],
-    example: '/ehentai/search/f_cats=1021/0/bittorrent=true&embed_thumb=false&my_tags=true',
-    parameters: { params: 'Search parameters. You can copy the content after `https://e-hentai.org/?`', page: 'Page number, set 0 to get latest', routeParams: 'Additional parameters, see the table above' },
+    example: '/ehentai/search/f_cats=1021/0/bittorrent=true&embed_thumb=false',
+    parameters: {
+        params: 'Search parameters. You can copy the content after `https://e-hentai.org/?`',
+        page: 'Compatibility parameter: omit it or use 0 for the latest first page; other values are unsupported',
+        routeParams: 'Additional parameters, see the table above',
+    },
     features: {
         requireConfig: false,
         requirePuppeteer: false,
@@ -24,26 +29,19 @@ export const route: Route = {
 
 async function handler(ctx) {
     const page = ctx.req.param('page');
-    let params = ctx.req.param('params');
+    const params = ctx.req.param('params') ?? '';
     const routeParams = new URLSearchParams(ctx.req.param('routeParams'));
-    const bittorrent = routeParams.get('bittorrent') === 'true';
-    const embed_thumb = routeParams.get('embed_thumb') === 'true';
-    const my_tags = routeParams.get('my_tags') === 'true';
-    let items;
-    if (page) {
-        // 如果定义了page，就要覆盖params
-        params = params.replace(/&*next=[^&]$/, '').replace(/next=[^&]&/, '');
-        items = await EhAPI.getSearchItems(cache, params, page, bittorrent, embed_thumb, my_tags);
-    } else {
-        items = await EhAPI.getSearchItems(cache, params, undefined, bittorrent, embed_thumb, my_tags);
-    }
-    let title = params;
+    const bittorrent = queryToBoolean(routeParams.get('bittorrent')) ?? false;
+    const embedThumb = queryToBoolean(routeParams.get('embed_thumb')) ?? false;
+    const myTags = queryToBoolean(routeParams.get('my_tags')) ?? false;
+    const items = await EhAPI.getSearchItems(cache, params, page, bittorrent, embedThumb, myTags);
+    let title = params || 'Search';
     const match = /f_search=([^&]+)/.exec(title);
     if (match !== null) {
         title = match[1];
     }
 
-    return EhAPI.from_ex
+    return EhAPI.fromEx
         ? {
               title: title + ' - ExHentai Search ',
               link: `https://exhentai.org/?${params}`,

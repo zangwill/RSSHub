@@ -1,5 +1,7 @@
-import { Route } from '@/types';
+import type { Route } from '@/types';
 import cache from '@/utils/cache';
+import { queryToBoolean } from '@/utils/readable-social';
+
 import EhAPI from './ehapi';
 
 export const route: Route = {
@@ -34,12 +36,12 @@ async function handler(ctx) {
     }
 
     const routeParamsParsed = new URLSearchParams(routeParams);
-    const bittorrent = routeParamsParsed.get('bittorrent') === 'true';
-    const embed_thumb = routeParamsParsed.get('embed_thumb') === 'true';
-    const my_tags = routeParamsParsed.get('my_tags') === 'true';
-    const items = await EhAPI.getPopularItems(cache, params, bittorrent, embed_thumb, my_tags);
+    const bittorrent = queryToBoolean(routeParamsParsed.get('bittorrent')) ?? false;
+    const embedThumb = queryToBoolean(routeParamsParsed.get('embed_thumb')) ?? false;
+    const myTags = queryToBoolean(routeParamsParsed.get('my_tags')) ?? false;
+    const items = await EhAPI.getPopularItems(cache, params, bittorrent, embedThumb, myTags);
 
-    return EhAPI.from_ex
+    return EhAPI.fromEx
         ? {
               title: `ExHentai Popular`,
               link: `https://exhentai.org/popular${params || ''}`,
