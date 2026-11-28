@@ -19,14 +19,12 @@ interface TorrentState {
 
 const headers: RequestHeaders = {};
 const hasCookie = config.ehentai.ipb_member_id && config.ehentai.ipb_pass_hash && config.ehentai.sk;
-const fromEx = hasCookie && config.ehentai.igneous;
 if (hasCookie) {
-    if (fromEx) {
-        const { ipb_member_id: memberId, ipb_pass_hash: passHash, sk, igneous } = config.ehentai;
-        headers.cookie = `ipb_member_id=${memberId};ipb_pass_hash=${passHash};sk=${sk};igneous=${igneous}`;
-    } else {
-        const { ipb_member_id: memberId, ipb_pass_hash: passHash, sk } = config.ehentai;
-        headers.cookie = `ipb_member_id=${memberId};ipb_pass_hash=${passHash};sk=${sk}`;
+    const { ipb_member_id: memberId, ipb_pass_hash: passHash, sk, igneous } = config.ehentai;
+    headers.cookie = `ipb_member_id=${memberId};ipb_pass_hash=${passHash};sk=${sk}`;
+    // igneous 只在配置了才追加：让表站 e-hentai.org 也能看到里站内容，而不是切到 exhentai.org
+    if (igneous) {
+        headers.cookie += `;igneous=${igneous}`;
     }
 }
 
@@ -47,7 +45,7 @@ function isGalleryUrl(url: string, includeSubdomains = false) {
 }
 
 function ehgot(url) {
-    return fromEx ? got({ method: 'get', url: `https://exhentai.org/${url}`, headers }) : got({ method: 'get', url: `https://e-hentai.org/${url}`, headers });
+    return got({ method: 'get', url: `https://e-hentai.org/${url}`, headers });
 }
 
 function getThumbnail(cache, thumbnailUrl) {
@@ -297,4 +295,4 @@ async function getToplistItems(cache, tl, page, getBittorrent: string | boolean 
     return gatherItemsByPage(cache, `toplist.php?tl=${tl}${page !== undefined ? `&p=${page}` : ''}`, getBittorrent, embedThumb, includeMyTags);
 }
 
-export default { getFavoritesItems, getSearchItems, getTagItems, getWatchedItems, getPopularItems, getToplistItems, hasCookie, fromEx };
+export default { getFavoritesItems, getSearchItems, getTagItems, getWatchedItems, getPopularItems, getToplistItems, hasCookie, fromEx: false };
