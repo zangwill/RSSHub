@@ -19,10 +19,10 @@ interface TorrentState {
 
 const headers: RequestHeaders = {};
 const hasCookie = config.ehentai.ipb_member_id && config.ehentai.ipb_pass_hash && config.ehentai.sk;
+const fromEx = hasCookie && config.ehentai.igneous;
 if (hasCookie) {
     const { ipb_member_id: memberId, ipb_pass_hash: passHash, sk, igneous } = config.ehentai;
     headers.cookie = `ipb_member_id=${memberId};ipb_pass_hash=${passHash};sk=${sk}`;
-    // igneous 只在配置了才追加：让表站 e-hentai.org 也能看到里站内容，而不是切到 exhentai.org
     if (igneous) {
         headers.cookie += `;igneous=${igneous}`;
     }
@@ -44,8 +44,10 @@ function isGalleryUrl(url: string, includeSubdomains = false) {
     }
 }
 
-function ehgot(url) {
-    return got({ method: 'get', url: `https://e-hentai.org/${url}`, headers });
+// forceEHentai 用于那些只在表站存在、里站 404 的页面（如 toplist.php）
+function ehgot(url, forceEHentai = false) {
+    const host = !forceEHentai && fromEx ? 'exhentai.org' : 'e-hentai.org';
+    return got({ method: 'get', url: `https://${host}/${url}`, headers });
 }
 
 function getThumbnail(cache, thumbnailUrl) {
@@ -246,8 +248,8 @@ async function updateBittorrentUrl(cache, items, torrentState: TorrentState) {
     return items;
 }
 
-async function gatherItemsByPage(cache, url, includeBittorrent: string | boolean, embedThumbnail: string | boolean, includeMyTags: string | boolean = false) {
-    const response = await ehgot(url);
+async function gatherItemsByPage(cache, url, includeBittorrent: string | boolean, embedThumbnail: string | boolean, includeMyTags: string | boolean = false, forceEHentai = false) {
+    const response = await ehgot(url, forceEHentai);
     const torrentState: TorrentState = {};
     const items = await parsePage(cache, response.data, includeBittorrent, embedThumbnail, torrentState, includeMyTags);
     return (await updateBittorrentUrl(cache, items, torrentState)).map((item) => {
@@ -292,7 +294,8 @@ function getPopularItems(cache, params = '', getBittorrent: string | boolean = f
 }
 
 async function getToplistItems(cache, tl, page, getBittorrent: string | boolean = false, embedThumb: string | boolean = false, includeMyTags: string | boolean = false) {
-    return gatherItemsByPage(cache, `toplist.php?tl=${tl}${page !== undefined ? `&p=${page}` : ''}`, getBittorrent, embedThumb, includeMyTags);
+    // toplist.php 只在表站存在，里站 exhentai.org 上 404，强制走表站
+    return gatherItemsByPage(cache, `toplist.php?tl=${tl}${page !== undefined ? `&p=${page}` : ''}`, getBittorrent, embedThumb, includeMyTags, true);
 }
 
-export default { getFavoritesItems, getSearchItems, getTagItems, getWatchedItems, getPopularItems, getToplistItems, hasCookie, fromEx: false };
+export default { getFavoritesItems, getSearchItems, getTagItems, getWatchedItems, getPopularItems, getToplistItems, hasCookie, fromEx };

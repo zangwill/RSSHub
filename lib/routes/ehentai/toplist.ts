@@ -77,15 +77,10 @@ async function handler(ctx) {
 
     const title = Object.keys(categoryMap).find((key) => categoryMap[key] === tl) || 'yesterday';
 
-    return EhAPI.fromEx
-        ? {
-              title: `ExHentai Toplist - ${title}`,
-              link: `https://exhentai.org/toplist.php?tl=${tl}`,
-              item: items,
-          }
-        : {
-              title: `E-Hentai Toplist - ${title}`,
-              link: `https://e-hentai.org/toplist.php?tl=${tl}`,
-              item: items,
-          };
+    // toplist 数据始终来自表站 e-hentai.org（里站 exhentai 上 404），链接也固定表站
+    return {
+        title: `E-Hentai Toplist - ${title}`,
+        link: `https://e-hentai.org/toplist.php?tl=${tl}`,
+        item: items,
+    };
 }
