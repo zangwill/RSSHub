@@ -42,3 +42,6 @@ package-lock.json
 # pnpm-lock.yaml
 yarn.lock
 yarn-error.log
+
+# 本地构建临时文件（cp Dockerfile 后换 npm registry）
+Dockerfile.local
