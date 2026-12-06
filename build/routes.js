@@ -18023,6 +18023,62 @@ export default {
     "url": "openalex.org",
     "lang": "en"
   },
+  "opensourceforu": {
+    "routes": {
+      "/:category?": {
+        "path": "/:category?",
+        "name": "Articles",
+        "url": "www.opensourceforu.com",
+        "example": "/opensourceforu/news",
+        "parameters": {
+          "category": "Category slug, the last part of a category page URL, e.g. `news` for `/category/types-of-content/news/`. All articles by default."
+        },
+        "description": "Full-text articles from the site's WordPress API, 20 items by default.\n\nCommon category slugs:\n\n| News | Developers | For U & Me | Admin | How-Tos | Basics | Expert Users | Interviews | Reviews | Headlines |\n| ---- | ---------- | ---------- | ----- | ------- | ------ | ------------ | ---------- | ------- | --------- |\n| news | developers | everyone   | admin | how-tos | basics | power-users  | interviews | reviews | headlines |",
+        "categories": [
+          "programming"
+        ],
+        "view": 0,
+        "features": {
+          "requireConfig": false,
+          "requirePuppeteer": false,
+          "antiCrawler": false,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "www.opensourceforu.com/"
+            ],
+            "target": ""
+          },
+          {
+            "source": [
+              "www.opensourceforu.com/category/:category"
+            ],
+            "target": "/:category"
+          },
+          {
+            "source": [
+              "www.opensourceforu.com/category/:parent/:category"
+            ],
+            "target": "/:category"
+          }
+        ],
+        "maintainers": [
+          "Rjnishant530"
+        ],
+        "location": "index.tsx",
+        "module": () => import('@/routes/opensourceforu/index.tsx')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Open Source For You",
+    "url": "www.opensourceforu.com",
+    "lang": "en",
+    "description": "Open Source For You (OSFY) is an Indian magazine and website covering open source news, tutorials and insights for developers, admins and IT leaders."
+  },
   "openwrt": {
     "routes": {
       "/releases/:brand/:model": {
@@ -59800,6 +59856,62 @@ export default {
     "url": "www.elecfans.com",
     "lang": "zh-CN"
   },
+  "electronicsforu": {
+    "routes": {
+      "/:category?": {
+        "path": "/:category?",
+        "name": "Articles",
+        "url": "www.electronicsforu.com",
+        "example": "/electronicsforu/news",
+        "parameters": {
+          "category": "Category slug, the last part of a category URL such as `news`, `new-products` or `electronics-projects`. Leave empty for the latest articles from all categories."
+        },
+        "description": "Full-text articles from Electronics For You, via the site's WordPress API.\n\nSome common categories:\n\n| Electronics News | New Products | Tech Zone | Engineering Projects | Technology        | Market Verticals | Jobs & Careers | Press Releases |\n| ---------------- | ------------ | --------- | -------------------- | ----------------- | ---------------- | -------------- | -------------- |\n| news             | new-products | tech-zone | electronics-projects | technology-trends | market-verticals | career         | press-releases |\n\nVideo posts include the embedded YouTube or Vimeo player. EFY++ premium articles only include the part shown to visitors who are not logged in, followed by a note linking to the full article.",
+        "categories": [
+          "new-media"
+        ],
+        "maintainers": [
+          "Rjnishant530"
+        ],
+        "features": {
+          "requireConfig": false,
+          "requirePuppeteer": false,
+          "antiCrawler": false,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "www.electronicsforu.com/"
+            ],
+            "target": "/"
+          },
+          {
+            "source": [
+              "www.electronicsforu.com/category/:category"
+            ],
+            "target": "/:category"
+          },
+          {
+            "source": [
+              "www.electronicsforu.com/category/:parent/:category"
+            ],
+            "target": "/:category"
+          }
+        ],
+        "view": 0,
+        "location": "index.ts",
+        "module": () => import('@/routes/electronicsforu/index.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Electronics For You",
+    "url": "www.electronicsforu.com",
+    "lang": "en",
+    "description": "Electronics For You (EFY) is an Indian electronics magazine covering industry news, new products, technology explainers and DIY engineering projects."
+  },
   "elevenlabs": {
     "routes": {
       "/blog": {
@@ -83920,6 +84032,43 @@ export default {
     "url": "linovelib.com",
     "lang": "zh-CN"
   },
+  "liquidai": {
+    "routes": {
+      "/blog": {
+        "path": "/blog",
+        "categories": [
+          "programming"
+        ],
+        "example": "/liquidai/blog",
+        "radar": [
+          {
+            "source": [
+              "www.liquid.ai/blog",
+              "www.liquid.ai/news",
+              "www.liquid.ai/engineering"
+            ],
+            "target": "/blog"
+          }
+        ],
+        "name": "Blog",
+        "description": "Full articles on model launches, engineering, and research.",
+        "zh": {
+          "name": "博客",
+          "description": "模型发布、工程实践与研究博客全文。"
+        },
+        "maintainers": [
+          "ljh12138164"
+        ],
+        "url": "www.liquid.ai/news",
+        "location": "blog.ts",
+        "module": () => import('@/routes/liquidai/blog.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Liquid AI",
+    "url": "liquid.ai",
+    "lang": "en"
+  },
   "liquipedia": {
     "routes": {
       "/counterstrike/matches/:team": {
@@ -84139,6 +84288,42 @@ export default {
     "apiRoutes": {},
     "name": "Live Universal Awareness Map",
     "url": "liveuamap.com",
+    "lang": "en"
+  },
+  "lmsys": {
+    "routes": {
+      "/blog": {
+        "path": "/blog",
+        "categories": [
+          "programming"
+        ],
+        "example": "/lmsys/blog",
+        "radar": [
+          {
+            "source": [
+              "lmsys.org/blog",
+              "www.lmsys.org/blog"
+            ],
+            "target": "/blog"
+          }
+        ],
+        "name": "Blog",
+        "description": "Full articles on open-source AI infrastructure, model serving, and inference optimization.",
+        "zh": {
+          "name": "博客",
+          "description": "开源 AI 基础设施、模型服务和推理优化博客全文。"
+        },
+        "maintainers": [
+          "ljh12138164"
+        ],
+        "url": "lmsys.org/blog",
+        "location": "blog.ts",
+        "module": () => import('@/routes/lmsys/blog.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "LMSYS Org",
+    "url": "lmsys.org",
     "lang": "en"
   },
   "lntu": {
@@ -121593,6 +121778,48 @@ export default {
     "apiRoutes": {},
     "name": "The Hindu",
     "url": "thehindu.com",
+    "lang": "en"
+  },
+  "thelastboringslide": {
+    "routes": {
+      "/challenge": {
+        "path": "/challenge",
+        "name": "Challenge Showcase",
+        "url": "thelastboringslide.com/challenge",
+        "example": "/thelastboringslide/challenge",
+        "description": "Entries from The Last Boring Slide Challenge leaderboard, in curated rank order. Each item includes the cover image, the full showcase write-up (highlights, technical breakdown and prompt) and links to the playable demo, the original site, the source code and the X thread.",
+        "categories": [
+          "design"
+        ],
+        "maintainers": [
+          "Rjnishant530"
+        ],
+        "features": {
+          "requireConfig": false,
+          "requirePuppeteer": false,
+          "antiCrawler": false,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "thelastboringslide.com/challenge",
+              "thelastboringslide.com/showcase/:slug"
+            ],
+            "target": "/challenge"
+          }
+        ],
+        "view": 0,
+        "location": "challenge.ts",
+        "module": () => import('@/routes/thelastboringslide/challenge.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "The Last Boring Slide",
+    "url": "thelastboringslide.com",
+    "description": "A curated showcase of interactive presentations, plot-twist UIs and pure-code films made for The Last Boring Slide Challenge.",
     "lang": "en"
   },
   "theverge": {

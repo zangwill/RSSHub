@@ -4707,6 +4707,35 @@
       }
     ]
   },
+  "opensourceforu.com": {
+    "_name": "Open Source For You",
+    "www": [
+      {
+        "title": "Articles",
+        "docs": "https://docs.rsshub.app/routes/opensourceforu",
+        "source": [
+          "/"
+        ],
+        "target": "/opensourceforu/:category?"
+      },
+      {
+        "title": "Articles",
+        "docs": "https://docs.rsshub.app/routes/opensourceforu",
+        "source": [
+          "/category/:category"
+        ],
+        "target": "/opensourceforu/:category"
+      },
+      {
+        "title": "Articles",
+        "docs": "https://docs.rsshub.app/routes/opensourceforu",
+        "source": [
+          "/category/:parent/:category"
+        ],
+        "target": "/opensourceforu/:category"
+      }
+    ]
+  },
   "openwrt.org": {
     "_name": "OpenWrt",
     ".": [
@@ -21650,6 +21679,35 @@
       }
     ]
   },
+  "electronicsforu.com": {
+    "_name": "Electronics For You",
+    "www": [
+      {
+        "title": "Articles",
+        "docs": "https://docs.rsshub.app/routes/electronicsforu",
+        "source": [
+          "/"
+        ],
+        "target": "/electronicsforu/"
+      },
+      {
+        "title": "Articles",
+        "docs": "https://docs.rsshub.app/routes/electronicsforu",
+        "source": [
+          "/category/:category"
+        ],
+        "target": "/electronicsforu/:category"
+      },
+      {
+        "title": "Articles",
+        "docs": "https://docs.rsshub.app/routes/electronicsforu",
+        "source": [
+          "/category/:parent/:category"
+        ],
+        "target": "/electronicsforu/:category"
+      }
+    ]
+  },
   "elevenlabs.io": {
     "_name": "ElevenLabs",
     ".": [
@@ -32223,6 +32281,21 @@
       }
     ]
   },
+  "liquid.ai": {
+    "_name": "Liquid AI",
+    "www": [
+      {
+        "title": "Blog",
+        "docs": "https://docs.rsshub.app/routes/liquidai",
+        "source": [
+          "/blog",
+          "/news",
+          "/engineering"
+        ],
+        "target": "/liquidai/blog"
+      }
+    ]
+  },
   "liquipedia.net": {
     "_name": "Liquipedia",
     ".": [
@@ -32276,6 +32349,20 @@
           "/:region*"
         ],
         "target": "/liveuamap/:region"
+      }
+    ]
+  },
+  "lmsys.org": {
+    "_name": "LMSYS Org",
+    ".": [
+      {
+        "title": "Blog",
+        "docs": "https://docs.rsshub.app/routes/lmsys",
+        "source": [
+          "/blog",
+          "/blog"
+        ],
+        "target": "/lmsys/blog"
       }
     ]
   },
@@ -48679,6 +48766,20 @@
           "/topic/:topic"
         ],
         "target": "/thehindu/topic/:topic"
+      }
+    ]
+  },
+  "thelastboringslide.com": {
+    "_name": "The Last Boring Slide",
+    ".": [
+      {
+        "title": "Challenge Showcase",
+        "docs": "https://docs.rsshub.app/routes/thelastboringslide",
+        "source": [
+          "/challenge",
+          "/showcase/:slug"
+        ],
+        "target": "/thelastboringslide/challenge"
       }
     ]
   },
